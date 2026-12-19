@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
 """从项目生成时托管的 CDN 链接还原真实图片 / 源码 / 字体文件（GitHub Actions 中运行）。
-- 生成素材 PNG -> poster/assets/*.jpg（RGB, quality 90）
-- 原始参考图 webp -> 水平镜像 -> reference/ref*_mirror.jpg
-- 成品海报 / 预览图 -> output/*.jpg
-- poster/poster.html 源码与两款开源字体
 若目标文件已存在则跳过，因此重复触发是幂等的。
 """
-import io, os, sys, urllib.request
+import io, os, sys, time, urllib.request
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,67 +22,83 @@ OUTPUTS = {
     '海报预览_1600.jpg': 'JbARUdQ2cm',
 }
 
-def fetch(key, retries=3):
+def fetch(key, retries=2, timeout=25):
     last = None
-    for _ in range(retries):
+    for i in range(retries):
+        t0 = time.time()
         try:
             req = urllib.request.Request(BASE + key, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return r.read()
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = r.read()
+            print(f'  fetched {key} {len(data)} bytes in {time.time()-t0:.1f}s', flush=True)
+            return data
         except Exception as e:  # noqa
             last = e
+            print(f'  retry {key}: {e}', flush=True)
     raise RuntimeError(f'download failed {key}: {last}')
 
 changed = 0
-os.makedirs(os.path.join(ROOT, 'poster', 'assets'), exist_ok=True)
+failed = []
+
+def ensure_dir(*parts):
+    os.makedirs(os.path.join(ROOT, *parts), exist_ok=True)
+
+ensure_dir('poster', 'assets')
 for name, key in ASSETS.items():
     dst = os.path.join(ROOT, 'poster', 'assets', name + '.jpg')
     if os.path.exists(dst) and os.path.getsize(dst) > 50000:
         continue
-    im = Image.open(io.BytesIO(fetch(key))).convert('RGB')
-    im.save(dst, quality=90, optimize=True)
-    changed += 1
-    print('asset', name, im.size)
+    try:
+        im = Image.open(io.BytesIO(fetch(key))).convert('RGB')
+        im.save(dst, quality=90, optimize=True)
+        changed += 1
+        print('asset', name, im.size, flush=True)
+    except Exception as e:
+        failed.append(('asset', name, str(e)))
 
-os.makedirs(os.path.join(ROOT, 'reference'), exist_ok=True)
+ensure_dir('reference')
 for name, key in REFS.items():
     dst = os.path.join(ROOT, 'reference', name + '_mirror.jpg')
     if os.path.exists(dst) and os.path.getsize(dst) > 20000:
         continue
-    im = ImageOps.mirror(Image.open(io.BytesIO(fetch(key))).convert('RGB'))
-    im.save(dst, quality=90, optimize=True)
-    changed += 1
-    print('ref', name, im.size)
+    try:
+        im = ImageOps.mirror(Image.open(io.BytesIO(fetch(key))).convert('RGB'))
+        im.save(dst, quality=90, optimize=True)
+        changed += 1
+        print('ref', name, im.size, flush=True)
+    except Exception as e:
+        failed.append(('ref', name, str(e)))
 
-os.makedirs(os.path.join(ROOT, 'output'), exist_ok=True)
+ensure_dir('output')
 for name, key in OUTPUTS.items():
     dst = os.path.join(ROOT, 'output', name)
     if os.path.exists(dst) and os.path.getsize(dst) > 200000:
         continue
-    with open(dst, 'wb') as f:
-        f.write(fetch(key))
-    changed += 1
-    print('output', name, os.path.getsize(dst))
+    try:
+        with open(dst, 'wb') as f:
+            f.write(fetch(key))
+        changed += 1
+        print('output', name, os.path.getsize(dst), flush=True)
+    except Exception as e:
+        failed.append(('output', name, str(e)))
 
-os.makedirs(os.path.join(ROOT, 'poster', 'fonts'), exist_ok=True)
-for rel, key in TEXT.items():
-    dst = os.path.join(ROOT, rel)
+ensure_dir('poster')
+ensure_dir('poster', 'fonts')
+for rel, key in {**TEXT, **FONTS}.items():
+    dst = os.path.join(ROOT, 'poster', rel)
     if os.path.exists(dst) and os.path.getsize(dst) > 5000:
         continue
-    data = fetch(key)
-    with open(dst, 'wb') as f:
-        f.write(data)
-    changed += 1
-    print('text', rel, len(data))
+    try:
+        data = fetch(key)
+        with open(dst, 'wb') as f:
+            f.write(data)
+        changed += 1
+        print('file', rel, len(data), flush=True)
+    except Exception as e:
+        failed.append(('file', rel, str(e)))
 
-for rel, key in FONTS.items():
-    dst = os.path.join(ROOT, 'poster', rel)
-    if os.path.exists(dst) and os.path.getsize(dst) > 1000000:
-        continue
-    data = fetch(key)
-    with open(dst, 'wb') as f:
-        f.write(data)
-    changed += 1
-    print('font', rel, len(data))
-
-print('restored files:', changed)
+print('restored files:', changed, 'failed:', len(failed), flush=True)
+for f in failed:
+    print('FAILED', f, flush=True)
+if failed:
+    sys.exit(1)

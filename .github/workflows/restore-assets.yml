@@ -16,11 +16,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Probe network
+        run: |
+          {
+            echo "== probe doubao";
+            curl -sS -m 20 -o /dev/null -w "doubao %{http_code} %{time_total}s %{size_download}\n" -L https://aka.doubaocdn.com/s/Wu5SROK8aK || echo "doubao failed $?";
+            echo "== probe temp.sh";
+            curl -sS -m 20 -o /dev/null -w "temp.sh %{http_code} %{time_total}s\n" -L https://temp.sh/CjJyq/1600.jpg || echo "temp.sh failed $?";
+            echo "== probe litterbox";
+            curl -sS -m 20 -o /dev/null -w "litterbox %{http_code} %{time_total}s\n" -L https://litterbox.catbox.moe || echo "litterbox failed $?";
+          } | tee probe.log
       - name: Install Pillow
         run: pip install pillow
-      - name: Restore images from CDN
-        run: python3 tools/restore_from_urls.py
-      - name: Commit restored images
+      - name: Restore images
+        run: python3 tools/restore_from_urls.py 2>&1 | tee -a restore.log; echo "EXIT=${PIPESTATUS[0]}" >> restore.log
+      - name: Commit restored files and logs
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
