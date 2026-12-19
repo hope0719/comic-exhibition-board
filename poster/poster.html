@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>云游山海 · 综合创新方向</title>
+<style>
+@font-face{font-family:'MaShan';src:url('fonts/MaShanZheng-Regular.ttf') format('truetype');}
+@font-face{font-family:'XiaoWei';src:url('fonts/ZCOOLXiaoWei-Regular.ttf') format('truetype');}
+@font-face{font-family:'Song';src:url('/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc');font-weight:400;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:1600px;height:3268px;background:#F7F4EC;}
+body{font-family:'Song','Noto Serif CJK SC',serif;color:#25383F;-webkit-font-smoothing:antialiased;}
+
+#poster{position:relative;width:1600px;height:3268px;overflow:hidden;
+  background:
+    radial-gradient(700px 480px at 8% 28%, rgba(120,180,185,.10), transparent 70%),
+    radial-gradient(720px 520px at 96% 40%, rgba(232,160,150,.10), transparent 70%),
+    radial-gradient(680px 480px at 20% 72%, rgba(120,170,200,.08), transparent 70%),
+    radial-gradient(660px 480px at 90% 78%, rgba(240,200,150,.10), transparent 70%),
+    linear-gradient(180deg,#F9F6EF 0%,#F7F3EA 40%,#F8F4EC 100%);
+}
+#poster::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:60;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.50  0 0 0 0 0.42  0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ============ HERO ============ */
+.hero{position:absolute;left:0;top:0;width:1600px;height:880px;overflow:hidden;z-index:1;}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 34%;display:block;}
+.hero .fade-bottom{position:absolute;left:0;right:0;bottom:0;height:230px;
+  background:linear-gradient(180deg,rgba(247,244,236,0) 0%,rgba(247,244,236,.72) 55%,#F7F4EC 100%);}
+.hero .fade-left{position:absolute;left:0;top:0;bottom:0;width:90px;background:linear-gradient(90deg,rgba(247,244,236,.85),rgba(247,244,236,0));}
+.hero .fade-top{position:absolute;left:0;right:0;top:0;height:60px;background:linear-gradient(180deg,rgba(247,244,236,.7),rgba(247,244,236,0));}
+.hero .veil{position:absolute;left:40px;top:338px;width:930px;height:235px;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse at center, rgba(251,248,242,.96) 0%, rgba(251,248,242,.78) 46%, rgba(251,248,242,0) 74%);filter:blur(6px);}
+
+.side-vertical{position:absolute;top:138px;z-index:6;writing-mode:vertical-rl;text-orientation:upright;
+  font-family:'XiaoWei','Song',serif;font-size:24px;letter-spacing:8px;color:#355866;
+  text-shadow:0 0 8px #FBF8F1,0 0 14px #FBF8F1,0 0 22px rgba(251,248,241,.9);}
+.side-vertical.l{left:28px;}
+.side-vertical.r{left:1318px;}
+
+.title-wrap{position:absolute;left:0;top:0;width:1600px;height:640px;z-index:5;}
+.title{position:absolute;left:90px;top:104px;width:840px;text-align:center;
+  font-family:'MaShan',serif;font-size:206px;line-height:1.18;color:#14232D;letter-spacing:0;
+  -webkit-text-stroke:4px #14232D;text-shadow:0 5px 0 rgba(255,255,255,.32), 0 0 40px rgba(255,252,244,.95), 0 0 96px rgba(255,252,244,.85);}
+.seal{position:absolute;left:926px;top:312px;width:52px;height:78px;border-radius:6px;background:linear-gradient(160deg,#C2402F,#9E2C22);
+  color:#FDF6E8;font-family:'XiaoWei',serif;font-size:28px;line-height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform:rotate(3deg);box-shadow:0 3px 12px rgba(150,40,30,.28);letter-spacing:1px;z-index:7;border:2px solid rgba(255,240,220,.35);}
+.subtitle-row{position:absolute;left:60px;top:376px;width:860px;display:flex;align-items:center;justify-content:center;gap:18px;}
+.subtitle-row .line{width:118px;height:2px;background:linear-gradient(90deg,rgba(38,66,78,0),rgba(38,66,78,.75));}
+.subtitle-row .line.r{background:linear-gradient(90deg,rgba(38,66,78,.75),rgba(38,66,78,0));}
+.subtitle-row .diamond{width:9px;height:9px;background:#C9A45C;transform:rotate(45deg);}
+.subtitle{font-family:'XiaoWei',serif;font-size:55px;color:#1F3B47;letter-spacing:11px;padding-left:11px;text-shadow:0 0 20px rgba(255,252,245,.95);}
+.intro{position:absolute;left:150px;top:452px;width:680px;text-align:center;font-size:21px;line-height:37px;color:#3A5763;font-weight:400;letter-spacing:3px;
+  text-shadow:0 0 18px rgba(255,252,245,.95),0 0 6px rgba(255,252,245,.9);}
+
+/* ============ 通用小标题（低调、无大序号） ============ */
+.sec-head{display:flex;align-items:center;gap:14px;}
+.badge{width:48px;height:48px;border-radius:50%;background:linear-gradient(155deg,#27525D,#163840);color:#FDF8EC;
+  display:flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:0 0 0 4px #F7F4EC, 0 0 0 6px rgba(201,164,92,.8), 0 4px 10px rgba(20,50,60,.18);}
+.badge svg{width:24px;height:24px;}
+.badge b{font-family:'Song',serif;font-weight:700;font-size:22px;line-height:1;color:#F8EEDC;letter-spacing:0;padding-top:1px;}
+.sec-title{font-family:'Song',serif;font-weight:700;font-size:46px;color:#17323D;letter-spacing:6px;position:relative;line-height:1.1;text-shadow:0 0 14px rgba(250,247,240,.98),0 0 6px rgba(250,247,240,.95),0 0 2px rgba(250,247,240,.9);}
+.sec-title::after{content:"";position:absolute;right:-92px;bottom:8px;width:68px;height:11px;border-radius:8px;
+  background:linear-gradient(90deg,rgba(201,164,92,.9) 0%,rgba(214,186,130,.45) 60%,rgba(214,186,130,0) 100%);
+  transform:rotate(-2deg);filter:blur(.4px);}
+
+/* ============ 01 设计说明 ============ */
+.sec01{position:absolute;left:0;top:700px;width:1600px;height:470px;z-index:4;}
+.sec01 .head{position:absolute;left:64px;top:38px;}
+.sec01 .text{position:absolute;left:66px;top:136px;width:648px;font-size:28px;line-height:47px;color:#2E434D;text-align:justify;letter-spacing:1px;}
+.sec01 .text .lead{color:#1B5E6B;font-weight:700;}
+.art-right{position:absolute;left:722px;top:505px;width:890px;height:942px;z-index:2;}
+.art-right img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 68%, transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;}
+
+/* ============ 02 核心元素融合 ============ */
+.sec02{position:absolute;left:0;top:1168px;width:1600px;z-index:5;}
+.sec02 .head{position:absolute;left:64px;top:0;}
+.items{position:absolute;left:62px;top:82px;width:1068px;display:flex;gap:12px;}
+.item{width:258px;}
+.item .lab{display:flex;align-items:center;gap:10px;height:40px;}
+.dot{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#EFA594,#D06A57);box-shadow:0 0 0 3px rgba(255,255,255,.8),0 2px 6px rgba(160,70,50,.22);}
+.dot svg{width:16px;height:16px;}
+.item .lab span{font-family:'Song',serif;font-weight:700;font-size:27px;color:#1B3A45;letter-spacing:2px;text-shadow:0 0 10px rgba(250,247,240,.95),0 0 4px rgba(250,247,240,.95);}
+.item .pic{width:258px;height:320px;margin-top:10px;border-radius:11px;overflow:hidden;background:#FBF8F1;
+  border:5px solid #FFFDF8;box-shadow:0 8px 22px rgba(40,70,80,.16), 0 0 0 1px rgba(180,165,130,.35);}
+.item .pic img{width:100%;height:100%;object-fit:cover;display:block;}
+.item .pic.p1 img{object-position:center 20%;}
+.item .pic.p2 img{object-position:center 40%;}
+.item .pic.p3{display:flex;align-items:center;justify-content:center;background:#FBF8F0;}
+.item .pic.p3 img{object-fit:contain;width:100%;height:100%;padding:2px;}
+.item .pic.p4 img{object-position:center 45%;}
+.item .cap{margin-top:12px;font-size:23px;line-height:34px;color:#40555D;text-align:justify;letter-spacing:.2px;}
+
+/* ============ 03 角色设定 ============ */
+.sec03{position:absolute;left:1152px;top:1168px;width:420px;z-index:5;}
+.sec03 .sec-head{gap:12px;}
+.sec03 .sec-title{font-size:44px;letter-spacing:6px;}
+.sec03 .sec-title::after{right:-60px;width:44px;}
+.sec03 .sub{display:flex;align-items:center;gap:10px;margin-top:14px;height:34px;}
+.sec03 .sub .dia{width:14px;height:14px;background:linear-gradient(150deg,#E08A76,#C85A48);transform:rotate(45deg);flex:none;margin-left:5px;box-shadow:0 0 0 3px rgba(255,255,255,.6);}
+.sec03 .sub span{font-family:'Song',serif;font-weight:700;font-size:25px;color:#1B3A45;letter-spacing:2px;text-shadow:0 0 12px rgba(250,247,240,.98),0 0 5px rgba(250,247,240,.98);}
+.char-card{margin-top:6px;width:414px;border-radius:12px;overflow:hidden;background:#F8F3E9;position:relative;
+  border:4px solid #FFFDF8;box-shadow:0 8px 22px rgba(40,70,80,.15), 0 0 0 1px rgba(180,165,130,.35);}
+.char-card.girls{height:208px;}
+.char-card.mascots{height:140px;}
+.char-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.char-card.girls img{object-position:center 48%;}
+.char-card.mascots img{object-position:center 52%;}
+.sec03 .cap{margin-top:8px;font-size:22px;line-height:33px;color:#40555D;text-align:justify;}
+
+/* ============ 04 系列故事插画 ============ */
+.sec04{position:absolute;left:0;top:1730px;width:1600px;z-index:4;}
+.sec04 .head{position:absolute;left:64px;top:0;}
+.story-row{position:absolute;left:44px;top:62px;width:1532px;display:flex;gap:16px;}
+.story{width:371px;}
+.story .pic{width:371px;height:246px;border-radius:10px;overflow:hidden;border:4px solid #FFFDF8;
+  box-shadow:0 9px 22px rgba(40,70,80,.18), 0 0 0 1px rgba(180,165,130,.35);background:#F8F3E9;}
+.story .pic img{width:100%;height:100%;object-fit:cover;display:block;}
+.story .pic.s1 img{object-position:center 52%;}
+.story .pic.s2 img{object-position:center 55%;}
+.story .pic.s3 img{object-position:center 48%;}
+.story .pic.s4 img{object-position:center 50%;}
+.story .st{margin-top:12px;display:flex;align-items:center;gap:11px;}
+.story .st i{display:block;width:9px;height:9px;background:#C85A48;transform:rotate(45deg);flex:none;margin-left:4px;}
+.story .st b{font-family:'XiaoWei',serif;font-weight:400;font-size:32px;color:#17323D;letter-spacing:3px;}
+.story .sd{margin-top:2px;padding-left:4px;font-size:22px;line-height:34px;color:#43575F;letter-spacing:.3px;}
+
+/* ============ 文创衍生 ============ */
+.merch{position:absolute;left:0;top:2186px;width:1600px;height:512px;overflow:hidden;z-index:4;}
+.merch .sec-head{position:absolute;left:64px;top:14px;z-index:3;}
+.merch img{width:100%;height:100%;object-fit:cover;object-position:center 50%;display:block;transform:scale(1.01);}
+.merch .topfade{position:absolute;left:0;right:0;top:0;height:92px;background:linear-gradient(180deg,#F7F4EC 0%,rgba(247,244,236,.55) 45%,rgba(247,244,236,0) 100%);}
+.merch .botfade{position:absolute;left:0;right:0;bottom:0;height:100px;background:linear-gradient(180deg,rgba(247,244,236,0),rgba(247,244,236,.9) 78%,#F7F4EC 100%);}
+.merch .tag{position:absolute;left:64px;top:24px;display:flex;align-items:center;gap:12px;background:rgba(255,252,246,.92);padding:6px 24px 6px 18px;border-radius:999px;
+  box-shadow:0 6px 18px rgba(40,70,80,.14);border:1px solid rgba(201,164,92,.5);}
+.merch .tag i{width:10px;height:10px;background:#C85A48;transform:rotate(45deg);display:block;}
+.merch .tag span{font-family:'XiaoWei',serif;font-size:27px;color:#1B3A45;letter-spacing:5px;}
+.merch .pills{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:16px;}
+.merch .pill{background:rgba(255,253,247,.95);border:1px solid rgba(190,170,130,.55);border-radius:999px;padding:6px 24px;font-size:22px;color:#234652;letter-spacing:2px;
+  box-shadow:0 5px 14px rgba(40,70,80,.14);}
+
+/* ============ 05 设计推演（无大序号） ============ */
+.sec05{position:absolute;left:0;top:2708px;width:1600px;height:468px;z-index:4;
+  background:linear-gradient(180deg,rgba(238,233,220,.55),rgba(244,240,230,.85));border-top:2px solid rgba(201,164,92,.55);border-bottom:2px solid rgba(201,164,92,.55);}
+.steps{position:absolute;left:44px;top:42px;display:flex;align-items:flex-start;}
+.step{width:362px;}
+.step .sh{display:flex;align-items:center;gap:10px;height:40px;}
+.step .sh i{display:block;width:36px;height:36px;border-radius:50%;background:linear-gradient(155deg,#3B7E92,#22566A);flex:none;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 3px rgba(255,255,255,.8),0 3px 8px rgba(30,70,90,.2);}
+.step .sh i svg{width:18px;height:18px;}
+.step .sh i b{font-family:'Song',serif;font-weight:700;font-size:17px;line-height:1;color:#F3F7F6;letter-spacing:0;padding-top:1px;}
+.step .sh b{font-family:'Song',serif;font-weight:700;font-size:27px;color:#1B3A45;letter-spacing:3px;}
+.step .sp{margin-top:12px;width:362px;height:240px;border-radius:10px;overflow:hidden;border:4px solid #FFFDF8;background:#FCFAF4;
+  box-shadow:0 6px 16px rgba(40,70,80,.14),0 0 0 1px rgba(180,165,130,.35);}
+.step .sp img{width:100%;height:100%;object-fit:cover;display:block;}
+.step .sd{margin-top:10px;font-size:21px;line-height:32px;color:#43575F;text-align:justify;padding-right:8px;}
+.arrow{width:24px;display:flex;align-items:center;justify-content:center;height:326px;}
+.arrow svg{width:22px;height:22px;}
+
+/* ============ FOOTER ============ */
+.footer{position:absolute;left:0;top:3176px;width:1600px;height:92px;z-index:5;
+  background:linear-gradient(90deg,#163C52 0%,#24627A 48%,#1B4C64 100%);color:#EAF4F6;
+  display:flex;align-items:center;justify-content:space-between;padding:0 58px;font-size:20px;letter-spacing:2px;}
+.footer .ft{display:flex;align-items:center;gap:12px;font-family:'XiaoWei',serif;font-size:25px;letter-spacing:5px;color:#FDF7E9;}
+.footer .ft i{width:8px;height:8px;background:#D9B36C;transform:rotate(45deg);display:block;}
+.footer .fc{opacity:.92;}
+.footer .fr{opacity:.82;font-size:17px;letter-spacing:1.5px;}
+</style>
+</head>
+<body>
+<div id="poster">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <img src="assets/hero.jpg" alt="">
+    <div class="fade-top"></div>
+    <div class="fade-left"></div>
+    <div class="fade-bottom"></div>
+    <div class="veil"></div>
+  </div>
+
+  <div class="side-vertical l">山海有灵 · 东方幻想</div>
+  <div class="side-vertical r">传统文化 · 当代表达</div>
+
+  <div class="title-wrap">
+    <div class="title">云游山海</div>
+    <div class="seal">山海</div>
+    <div class="subtitle-row">
+      <div class="line"></div><div class="diamond"></div>
+      <div class="subtitle">综合创新方向</div>
+      <div class="diamond"></div><div class="line r"></div>
+    </div>
+    <div class="intro">
+      以青绿山水为卷，共赴一场东方幻想的山海奇旅<br>
+      元素提炼 · 角色设定 · 故事插画 · 文创衍生
+    </div>
+  </div>
+
+  <!-- ================= 右侧延续山水 ================= -->
+  <div class="art-right"><img src="assets/side.jpg" alt=""></div>
+
+  <!-- ================= 01 设计说明 ================= -->
+  <div class="sec01">
+    <div class="head sec-head">
+      <div class="badge"><b>01</b></div>
+      <div class="sec-title">设计说明</div>
+    </div>
+    <div class="text">
+      <span class="lead">《云游山海》</span>以中国传统青绿山水为视觉根基，从古籍山海意象中汲取灵感，将山川、云海、灵兽与古风少女相融合。设计提取传统纹样、建筑形态与东方色彩，构建出兼具古典韵味与当代审美的幻想世界，并以完整叙事串联角色、场景与文创衍生，让传统文化轻盈地走进日常。
+    </div>
+  </div>
+
+  <!-- ================= 02 核心元素融合 ================= -->
+  <div class="sec02">
+    <div class="head sec-head">
+      <div class="badge"><b>02</b></div>
+      <div class="sec-title">核心元素融合</div>
+    </div>
+    <div class="items">
+      <div class="item">
+        <div class="lab"><div class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5c2.6 2 4 4.2 4 6.6 0 2.6-1.8 4.6-4 6.4-2.2-1.8-4-3.8-4-6.4 0-2.4 1.4-4.6 4-6.6Z" stroke="#FFF6EA" stroke-width="1.6"/></svg></div><span>提取角色</span></div>
+        <div class="pic p1"><img src="assets/girl.jpg" alt=""></div>
+        <div class="cap">提取古风少女形象，发髻簪花、衣袂轻盈。</div>
+      </div>
+      <div class="item">
+        <div class="lab"><div class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5c2.6 2 4 4.2 4 6.6 0 2.6-1.8 4.6-4 6.4-2.2-1.8-4-3.8-4-6.4 0-2.4 1.4-4.6 4-6.6Z" stroke="#FFF6EA" stroke-width="1.6"/></svg></div><span>灵兽图腾</span></div>
+        <div class="pic p2"><img src="assets/beast.jpg" alt=""></div>
+        <div class="cap">龙马化身的白泽灵兽，踏云而来，象征祥瑞。</div>
+      </div>
+      <div class="item">
+        <div class="lab"><div class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5c2.6 2 4 4.2 4 6.6 0 2.6-1.8 4.6-4 6.4-2.2-1.8-4-3.8-4-6.4 0-2.4 1.4-4.6 4-6.6Z" stroke="#FFF6EA" stroke-width="1.6"/></svg></div><span>纹样提取</span></div>
+        <div class="pic p3"><img src="assets/patterns.jpg" alt=""></div>
+        <div class="cap">提取祥云、回纹与缠枝花纹样，重构为视觉符号。</div>
+      </div>
+      <div class="item">
+        <div class="lab"><div class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5c2.6 2 4 4.2 4 6.6 0 2.6-1.8 4.6-4 6.4-2.2-1.8-4-3.8-4-6.4 0-2.4 1.4-4.6 4-6.6Z" stroke="#FFF6EA" stroke-width="1.6"/></svg></div><span>建筑元素</span></div>
+        <div class="pic p4"><img src="assets/arch.jpg" alt=""></div>
+        <div class="cap">以石拱桥、飞檐古亭为原型，营造山水意境。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 03 角色设定 ================= -->
+  <div class="sec03">
+    <div class="head sec-head">
+      <div class="badge"><b>03</b></div>
+      <div class="sec-title">角色设定</div>
+    </div>
+    <div class="sub"><div class="dia"></div><span>主角 · 阿云</span></div>
+    <div class="char-card girls"><img src="assets/girls2.jpg" alt=""></div>
+    <div class="sub"><div class="dia"></div><span>伙伴 · 三灵</span></div>
+    <div class="char-card mascots"><img src="assets/mascots2.jpg" alt=""></div>
+    <div class="cap">团子、小狸与青团，陪伴少女穿越云海。</div>
+  </div>
+
+  <!-- ================= 04 系列故事插画 ================= -->
+  <div class="sec04">
+    <div class="head sec-head">
+      <div class="badge"><b>04</b></div>
+      <div class="sec-title">系列故事插画</div>
+    </div>
+    <div class="story-row">
+      <div class="story">
+        <div class="pic s1"><img src="assets/story1.jpg" alt=""></div>
+        <div class="st"><i></i><b>春山 · 初行</b></div>
+        <div class="sd">桃花初绽，少女撑伞走进春山。</div>
+      </div>
+      <div class="story">
+        <div class="pic s2"><img src="assets/story2.jpg" alt=""></div>
+        <div class="st"><i></i><b>玉峡 · 寻瀑</b></div>
+        <div class="sd">飞瀑如练，远方的山海正在召唤。</div>
+      </div>
+      <div class="story">
+        <div class="pic s3"><img src="assets/story3.jpg" alt=""></div>
+        <div class="st"><i></i><b>夜灯 · 归处</b></div>
+        <div class="sd">古阁灯火亮起，山海温柔如归。</div>
+      </div>
+      <div class="story">
+        <div class="pic s4"><img src="assets/story4.jpg" alt=""></div>
+        <div class="st"><i></i><b>沧海 · 观曦</b></div>
+        <div class="sd">朝霞染红云海，静候新的启程。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 文创衍生 ================= -->
+  <div class="merch">
+    <img src="assets/merch2.jpg" alt="">
+    <div class="topfade"></div>
+    <div class="botfade"></div>
+    <div class="head sec-head"><div class="badge"><b>05</b></div><div class="sec-title">文创衍生</div></div>
+    <div class="pills">
+      <div class="pill">手机壳</div>
+      <div class="pill">亚克力立牌</div>
+      <div class="pill">毛绒公仔</div>
+      <div class="pill">徽章冰箱贴</div>
+      <div class="pill">帆布包</div>
+      <div class="pill">古风夜灯</div>
+      <div class="pill">明信片</div>
+    </div>
+  </div>
+
+  <!-- ================= 05 设计推演 ================= -->
+  <div class="sec05">
+    <div class="steps">
+      <div class="step">
+        <div class="sh"><i><b>06</b></i><b>草图构思</b></div>
+        <div class="sp"><img src="assets/sketch1.jpg" alt="" style="object-position:center 42%"></div>
+        <div class="sd">搜集山海意象，绘制角色与灵宠草图，确定整体气质。</div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="#3C7C88" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="step">
+        <div class="sh"><i><b>07</b></i><b>线稿推演</b></div>
+        <div class="sp"><img src="assets/sketch2.jpg" alt="" style="object-position:center 48%"></div>
+        <div class="sd">细化人物动态与灵宠造型，推敲线条节奏与构图。</div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="#3C7C88" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="step">
+        <div class="sh"><i><b>08</b></i><b>场景线稿</b></div>
+        <div class="sp"><img src="assets/sketch3.jpg" alt="" style="object-position:center 50%"></div>
+        <div class="sd">以淡墨勾勒山峦、飞瀑与古亭，确立场景层次与空间。</div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="#3C7C88" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="step">
+        <div class="sh"><i><b>09</b></i><b>色彩定稿</b></div>
+        <div class="sp"><img src="assets/story2.jpg" alt="" style="object-position:center 55%"></div>
+        <div class="sd">以青绿为主调，融入藕粉与暖金，完成色彩与光影定稿。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <div class="footer">
+    <div class="ft"><i></i>云游山海 · 综合创新方向</div>
+    <div class="fc">传统青绿山水 × 东方幻想美学 × 文创衍生设计</div>
+    <div class="fr">设计说明 / 元素融合 / 角色设定 / 故事插画 / 设计推演</div>
+  </div>
+
+</div>
+</body>
+</html>

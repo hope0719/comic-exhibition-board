@@ -47,3 +47,7 @@ file fonts/ZCOOLXiaoWei-Regular.ttf 6313808
 restored files: 22 failed: 1
 FAILED ('file', 'poster/poster.html', "[Errno 2] No such file or directory: '/home/runner/work/comic-exhibition-board/comic-exhibition-board/poster/poster/poster.html'")
 EXIT=1
+  fetched j89kcCSgpj 22532 bytes in 1.0s
+file poster/poster.html 22532
+restored files: 1 failed: 0
+EXIT=0
