@@ -15,14 +15,18 @@ ASSETS = {
     'merch2': 'fBq4TX9Y8n', 'sketch1': 'PovwMIe18K', 'sketch2': 'F7ze2ZI4Bm', 'sketch3': 'LUWiG67dXS',
 }
 REFS = {'ref1': 'G7AM9NaFUL', 'ref2': 'b4i4ItdOGC'}
-TEXT = {'poster/poster.html': 'j89kcCSgpj'}
-FONTS = {'fonts/MaShanZheng-Regular.ttf': 'pV8dPTm4lK', 'fonts/ZCOOLXiaoWei-Regular.ttf': 'cklUYMUlkT'}
+# 键为相对仓库根目录的路径
+FILES = {
+    'poster/poster.html': 'j89kcCSgpj',
+    'poster/fonts/MaShanZheng-Regular.ttf': 'pV8dPTm4lK',
+    'poster/fonts/ZCOOLXiaoWei-Regular.ttf': 'cklUYMUlkT',
+}
 OUTPUTS = {
     '云游山海_综合创新方向_海报.jpg': 'o2E9nAPPBt',
     '海报预览_1600.jpg': 'JbARUdQ2cm',
 }
 
-def fetch(key, retries=2, timeout=25):
+def fetch(key, retries=3, timeout=40):
     last = None
     for i in range(retries):
         t0 = time.time()
@@ -35,13 +39,13 @@ def fetch(key, retries=2, timeout=25):
         except Exception as e:  # noqa
             last = e
             print(f'  retry {key}: {e}', flush=True)
+            time.sleep(2)
     raise RuntimeError(f'download failed {key}: {last}')
 
 changed = 0
 failed = []
 
-def ensure_dir(*parts):
-    os.makedirs(os.path.join(ROOT, *parts), exist_ok=True)
+ensure_dir = lambda *parts: os.makedirs(os.path.join(ROOT, *parts), exist_ok=True)
 
 ensure_dir('poster', 'assets')
 for name, key in ASSETS.items():
@@ -82,11 +86,11 @@ for name, key in OUTPUTS.items():
     except Exception as e:
         failed.append(('output', name, str(e)))
 
-ensure_dir('poster')
-ensure_dir('poster', 'fonts')
-for rel, key in {**TEXT, **FONTS}.items():
-    dst = os.path.join(ROOT, 'poster', rel)
-    if os.path.exists(dst) and os.path.getsize(dst) > 5000:
+for rel, key in FILES.items():
+    dst = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    min_size = 5000 if rel.endswith('.html') else 1000000
+    if os.path.exists(dst) and os.path.getsize(dst) > min_size:
         continue
     try:
         data = fetch(key)
