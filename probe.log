@@ -1,6 +1,0 @@
-== probe doubao
-doubao 200 2.065770s 3348821
-== probe temp.sh
-temp.sh 200 0.765484s
-== probe litterbox
-litterbox 200 0.158808s
